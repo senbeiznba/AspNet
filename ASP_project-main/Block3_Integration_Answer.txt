@@ -1,0 +1,43 @@
+Block 3 — Integration Pattern for NotificationService
+======================================================
+
+Вопрос: Если нужно добавить NotificationService, который отправляет email
+при срабатывании события OnTaskCompleted — какой паттерн интеграции выбрать?
+
+Ответ: Асинхронный (Message Queue / Event-Driven)
+--------------------------------------------------
+
+Выбор: АСИНХРОННАЯ интеграция через брокер сообщений (RabbitMQ).
+
+Схема работы:
+  Task Service  -->  RabbitMQ (очередь "task.completed")  -->  NotificationService  -->  Email
+
+Почему НЕ синхронный (HTTP/REST)?
+- Task Service пришлось бы ждать ответа от NotificationService
+- Если NotificationService упал — завершение задачи тоже провалится
+- Сильная связанность (tight coupling) между сервисами
+
+Почему ДА асинхронный (RabbitMQ)?
+- Слабая связанность (loose coupling): Task Service просто публикует событие и забывает
+- Надёжность: если NotificationService временно недоступен, сообщение сохранится в очереди
+- Масштабируемость: можно запустить несколько экземпляров NotificationService
+- Расширяемость: в будущем можно добавить других подписчиков (Slack, SMS) без изменения Task Service
+
+Конкретные технологии:
+- Брокер сообщений: RabbitMQ (или Azure Service Bus / Kafka для enterprise)
+- Библиотека в C#: MassTransit (поверх RabbitMQ) — удобная абстракция
+- Протокол: AMQP (используется RabbitMQ)
+
+Реализация в коде (концептуально):
+-----------------------------------
+// Task Service публикует событие:
+_messageBus.Publish(new TaskCompletedEvent { TaskId = task.Id, Title = task.Title });
+
+// NotificationService подписывается и обрабатывает:
+public class TaskCompletedConsumer : IConsumer<TaskCompletedEvent>
+{
+    public async Task Consume(ConsumeContext<TaskCompletedEvent> context)
+    {
+        await _emailService.SendAsync($"Task '{context.Message.Title}' completed!");
+    }
+}

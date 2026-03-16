@@ -1,0 +1,190 @@
+/* ======= Общий фон и шрифт ======= */
+body {
+    background-color: #0f1117 !important;
+    font-family: 'Segoe UI', sans-serif !important;
+}
+
+/* ======= Шапка ======= */
+.swagger-ui .topbar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+    padding: 12px 0 !important;
+    border-bottom: 2px solid #e94560 !important;
+}
+
+.swagger-ui .topbar .link {
+    display: flex;
+    align-items: center;
+}
+
+.swagger-ui .topbar .link::before {
+    content: "🐛 Task Tracker API";
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.swagger-ui .topbar img {
+    display: none !important;
+}
+
+/* ======= Основной контейнер ======= */
+.swagger-ui .wrapper {
+    background-color: #0f1117 !important;
+}
+
+/* ======= Заголовок API ======= */
+.swagger-ui .info {
+    background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid #e94560 !important;
+}
+
+.swagger-ui .info .title {
+    color: #ffffff !important;
+    font-size: 28px !important;
+}
+
+.swagger-ui .info p,
+.swagger-ui .info li,
+.swagger-ui .info table {
+    color: #a8b2d8 !important;
+}
+
+.swagger-ui .info a {
+    color: #e94560 !important;
+}
+
+/* ======= Блоки эндпоинтов ======= */
+.swagger-ui .opblock-tag {
+    background: #16213e !important;
+    border: 1px solid #0f3460 !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 8px !important;
+}
+
+.swagger-ui .opblock {
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* GET — синий */
+.swagger-ui .opblock.opblock-get {
+    background: rgba(0, 123, 255, 0.1) !important;
+    border-left: 4px solid #007bff !important;
+}
+.swagger-ui .opblock.opblock-get .opblock-summary-method {
+    background: #007bff !important;
+}
+
+/* POST — зелёный */
+.swagger-ui .opblock.opblock-post {
+    background: rgba(40, 167, 69, 0.1) !important;
+    border-left: 4px solid #28a745 !important;
+}
+.swagger-ui .opblock.opblock-post .opblock-summary-method {
+    background: #28a745 !important;
+}
+
+/* PUT — оранжевый */
+.swagger-ui .opblock.opblock-put {
+    background: rgba(233, 69, 96, 0.1) !important;
+    border-left: 4px solid #e94560 !important;
+}
+.swagger-ui .opblock.opblock-put .opblock-summary-method {
+    background: #e94560 !important;
+}
+
+/* DELETE — красный */
+.swagger-ui .opblock.opblock-delete {
+    background: rgba(220, 53, 69, 0.1) !important;
+    border-left: 4px solid #dc3545 !important;
+}
+
+/* ======= Текст внутри эндпоинтов ======= */
+.swagger-ui .opblock-summary-path,
+.swagger-ui .opblock-summary-description {
+    color: #e0e0e0 !important;
+}
+
+.swagger-ui .opblock-body,
+.swagger-ui .opblock-description-wrapper p {
+    color: #a8b2d8 !important;
+}
+
+/* ======= Кнопка Try it out ======= */
+.swagger-ui .btn.try-out__btn {
+    background: #e94560 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+/* ======= Кнопка Execute ======= */
+.swagger-ui .btn.execute {
+    background: linear-gradient(135deg, #e94560, #c0392b) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+    padding: 8px 24px !important;
+}
+
+/* ======= Поля ввода ======= */
+.swagger-ui textarea,
+.swagger-ui input[type=text],
+.swagger-ui input[type=password] {
+    background: #1a1a2e !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #0f3460 !important;
+    border-radius: 6px !important;
+}
+
+/* ======= Код ответа ======= */
+.swagger-ui .response-col_status {
+    color: #28a745 !important;
+    font-weight: 700 !important;
+}
+
+.swagger-ui .microlight {
+    background: #1a1a2e !important;
+    color: #a8ff78 !important;
+    border-radius: 6px !important;
+    padding: 12px !important;
+}
+
+/* ======= Секция Schemas ======= */
+.swagger-ui section.models {
+    background: #16213e !important;
+    border: 1px solid #0f3460 !important;
+    border-radius: 8px !important;
+}
+
+.swagger-ui section.models h4 {
+    color: #ffffff !important;
+}
+
+.swagger-ui .model-title {
+    color: #a8b2d8 !important;
+}
+
+/* ======= Строка фильтра ======= */
+.swagger-ui .filter-container input {
+    background: #1a1a2e !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #e94560 !important;
+    border-radius: 6px !important;
+}
+
+/* ======= Полоса прокрутки ======= */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0f1117; }
+::-webkit-scrollbar-thumb { background: #e94560; border-radius: 4px; }
